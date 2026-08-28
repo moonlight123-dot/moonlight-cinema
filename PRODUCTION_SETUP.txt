@@ -1,0 +1,58 @@
+MOONLIGHT CINEMA — PRODUCTION DEPLOYMENT v3
+
+CONNECTED FLOW
+1. Public website reads movies, showtimes, prices and occupied seats from /api/public-state.
+2. Customer creates an order -> server stores PENDING order.
+3. Seats are checked per movie + date + showtime to prevent double booking.
+4. Admin logs in with server-side credentials.
+5. New order appears in Admin and creates an internal notification.
+6. If Twilio is configured, a new-order SMS is sent to ADMIN_PHONE (95999102).
+7. Admin checks the bank transfer/QR payment and presses БАТАЛГААЖУУЛАХ.
+8. Server changes PENDING -> PAID and locks those seats for that show.
+9. If Twilio is configured, customer receives a confirmation SMS.
+10. Admin AI assistant analyzes orders, revenue and expenses; if OPENAI_API_KEY exists it can use the configured OpenAI model.
+
+RENDER SETTINGS
+Runtime: Node
+Build Command: npm install
+Start Command: npm start
+Branch: main
+
+REQUIRED ENVIRONMENT VARIABLES
+ADMIN_USER=levor1105
+ADMIN_PASSWORD=SET_A_LONG_RANDOM_PASSWORD
+ADMIN_PHONE=95999102
+
+OPTIONAL SMS (Twilio)
+TWILIO_ACCOUNT_SID=...
+TWILIO_AUTH_TOKEN=...
+TWILIO_FROM=...
+
+IMPORTANT: TWILIO_FROM must be an SMS-capable sender accepted by Twilio for the destination country. The website itself cannot send SMS without an authorized SMS provider.
+
+OPTIONAL AI
+OPENAI_API_KEY=...
+OPENAI_MODEL=gpt-5-mini
+
+DO NOT put API keys or admin passwords in HTML or GitHub. Put them only in Render Environment Variables.
+
+ADMIN
+Open: /admin.html
+Login with ADMIN_USER + ADMIN_PASSWORD.
+
+PAYMENT
+Customer sees the Golomt QR/account on the booking page and can enter the transfer/reference number. The order stays PENDING until an authenticated Admin confirms it. A customer cannot mark an order PAID.
+
+IMPORTANT STORAGE NOTE
+This package currently stores data in data.json. That is convenient for a simple Render deployment, but Render instances can restart/redeploy and local filesystem data should not be treated as a permanent production database. For real ticket sales, move orders, seats, movies, shows and finance to PostgreSQL with transactions/unique seat constraints.
+
+WHAT WAS FIXED IN THIS VERSION
+- Shared server state for public website + Admin.
+- Admin token login instead of sending the password on every request.
+- Per-show seat conflict checking.
+- Public seat availability refreshes from the server.
+- Movie/show/expense/content/settings changes have server APIs.
+- Payment confirmation remains Admin-only.
+- Payment reference field added to customer order.
+- Internal Admin notifications + optional SMS.
+- AI assistant with local fallback.

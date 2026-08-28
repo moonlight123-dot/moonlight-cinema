@@ -1,0 +1,19 @@
+{
+  "orders": [],
+  "movies": [
+    {"id":"spiderman","name":"Spider-Man: Brand New Day","genre":"Action / Adventure","date":"2026-09-05","price":10000,"img":"spiderman-home.jpg"},
+    {"id":"odyssey","name":"The Odyssey","genre":"Adventure / Fantasy","date":"2026-09-05","price":10000,"img":""},
+    {"id":"toy-story-5","name":"Toy Story 5","genre":"Animation / Family","date":"2026-09-05","price":10000,"img":""},
+    {"id":"oak-street","name":"The End of Oak Street","genre":"Sci-Fi / Mystery","date":"2026-09-05","price":10000,"img":""},
+    {"id":"hunger-games","name":"The Hunger Games: Sunrise on the Reaping","genre":"Action / Adventure","date":"2026-11-20","price":10000,"img":""}
+  ],
+  "shows": [
+    {"id":"show-1900","movie":"Spider-Man: Brand New Day","date":"2026-09-05","time":"19:00","price":10000},
+    {"id":"show-2030","movie":"Spider-Man: Brand New Day","date":"2026-09-05","time":"20:30","price":10000},
+    {"id":"show-2130","movie":"The Odyssey","date":"2026-09-05","time":"21:30","price":10000}
+  ],
+  "expenses": [],
+  "notifications": [],
+  "settings": {"org":"MOONLIGHT STAGE","admin":"levor1105","reg":"3662853","price":10000,"seats":450,"phone":"95999102","email":"zoruurutsu333@gmail.com","domain":"moonlightcinema.mn","account":"5205155892","address":"Даланзадгад, Өмнөговь"},
+  "content": {"hero":"spiderman-home.jpg","headline":"SPIDER-MAN — BRAND NEW DAY","sub":"Moonlight Cinema • Dalanzadgad"}
+}

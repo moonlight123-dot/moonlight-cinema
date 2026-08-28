@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moonlight Cinema — Admin Control Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07090d;color:#f5f6f8;font-family:Inter,Arial,sans-serif}.login{min-height:100vh;display:grid;place-items:center}.loginbox,.panel{background:#11151c;border:1px solid #29303a;border-radius:18px}.loginbox{width:min(420px,92vw);padding:28px}.brand{font-weight:900;font-size:21px}.brand b{color:#e31d2f}.muted{color:#98a0ac}.input{width:100%;padding:12px;border-radius:10px;border:1px solid #39414c;background:#0b0e13;color:#fff;margin:7px 0 13px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.primary{background:#fff;color:#111}.red{background:#e31d2f;color:#fff}.dark{background:#191e27;color:#fff;border:1px solid #343b47}.app{display:none}.side{position:fixed;left:0;top:0;bottom:0;width:240px;background:#10131a;border-right:1px solid #242a33;padding:20px 14px}.side button{display:block;width:100%;padding:12px;text-align:left;background:transparent;color:#aab0ba;border:0;border-radius:9px;margin:3px 0;cursor:pointer}.side button.active,.side button:hover{background:#1b2029;color:#fff}.main{margin-left:240px;padding:24px;max-width:1550px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.section{display:none}.section.active{display:block}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.panel{padding:18px}.num{font-size:26px;font-weight:900;margin-top:7px}.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:14px}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:11px 8px;border-bottom:1px solid #272d36;text-align:left;font-size:12px;vertical-align:top}.tag{border-radius:999px;padding:5px 8px;font-size:10px;font-weight:800}.paid{background:#123e2d;color:#68e1ae}.pending{background:#4b3411;color:#ffd37c}.cancel{background:#3e171d;color:#ff909b}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:50}.modalbox{width:min(650px,100%);max-height:90vh;overflow:auto;background:#12161e;border:1px solid #303743;border-radius:18px;padding:22px}.notice{padding:12px 14px;border-radius:10px;background:#24141a;border:1px solid #63212c;color:#ffb8c0;margin-bottom:14px}.ok{background:#103b2d;border-color:#1f6a4d;color:#8be6bd}.upload{border:1px dashed #48505c;padding:18px;border-radius:12px;text-align:center}.poster{width:70px;height:90px;object-fit:cover;border-radius:8px}.toast{position:fixed;right:20px;bottom:20px;background:#fff;color:#111;padding:13px 17px;border-radius:12px;font-weight:800;display:none;z-index:100}.notif{position:relative}.badge{position:absolute;right:4px;top:1px;background:#e31d2f;color:#fff;border-radius:999px;min-width:18px;text-align:center;font-size:10px;padding:2px 5px}
+@media(max-width:1000px){.side{width:68px}.side .label,.side .brand{display:none}.main{margin-left:68px}.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:600px){.main{padding:14px}.cards,.formgrid{grid-template-columns:1fr}}
+</style></head>
+<body>
+
+<div id="login" class="login"><div class="loginbox">
+<div class="brand">MOONLIGHT <b>CINEMA</b></div><p class="muted">Бүх удирдлагын эрх Admin хэсэгт.</p>
+<label>Username</label><input id="u" class="input" value="levor1105">
+<label>Password</label><input id="p" class="input" type="password" placeholder="Admin password">
+<button class="btn primary" style="width:100%" onclick="login()">Нэвтрэх</button>
+<p class="muted" style="font-size:11px">Demo: levor1105 / moonlight123. Production дээр server authentication-р солино.</p>
+</div></div>
+
+<div id="app" class="app">
+<aside class="side">
+<div class="brand">MOONLIGHT <b>CINEMA</b></div>
+<button class="active" onclick="go('dashboard',this)">📊 <span class="label">Dashboard</span></button>
+<button onclick="go('orders',this)">🎟️ <span class="label">Захиалга <i id="badge" class="badge" style="display:none">0</i></span></button>
+<button onclick="go('movies',this)">🎬 <span class="label">Кино / Постер</span></button>
+<button onclick="go('shows',this)">⏰ <span class="label">Сеанс / Үнэ</span></button>
+<button onclick="go('seats',this)">💺 <span class="label">450 Суудал</span></button>
+<button onclick="go('finance',this)">💰 <span class="label">Орлого / Зарлага</span></button>
+<button onclick="go('content',this)">🖼️ <span class="label">Нүүр / Контент</span></button>
+<button onclick="go('settings',this)">⚙️ <span class="label">Бүх тохиргоо</span></button><button onclick="go('ai',this)">🤖 <span class="label">AI туслах</span></button>
+<button onclick="window.open('index.html','_blank')">🌐 <span class="label">Website харах</span></button>
+<button style="position:absolute;bottom:16px;left:14px;right:14px" onclick="location.reload()">↩ Гарах</button>
+</aside>
+
+<main class="main">
+<div class="top"><div><h1 id="title" style="margin:0">Dashboard</h1><div class="muted">MOONLIGHT STAGE • Admin Control Center</div></div>
+<div class="notif"><button class="btn dark" onclick="go('orders',null)">🔔 Захиалга <span id="topBadge"></span></button></div></div>
+
+<section id="dashboard" class="section active">
+<div class="cards">
+<div class="panel"><div class="muted">Өнөөдрийн орлого</div><div class="num" id="income">0₮</div></div>
+<div class="panel"><div class="muted">Өнөөдрийн зарлага</div><div class="num" id="expense">0₮</div></div>
+<div class="panel"><div class="muted">Ашиг</div><div class="num" id="profit">0₮</div></div>
+<div class="panel"><div class="muted">Зарагдсан</div><div class="num" id="sold">0</div></div>
+<div class="panel"><div class="muted">Хүлээгдэж буй</div><div class="num" id="pending">0</div></div>
+</div>
+<div class="grid"><div class="panel"><h3>🔔 Шинэ захиалгууд</h3><table class="table"><tbody id="recent"></tbody></table></div>
+<div class="panel"><h3>Системийн эрх</h3><p>🎬 Кино/постер: <b>Admin</b></p><p>⏰ Сеанс/үнэ: <b>Admin</b></p><p>💺 Суудал: <b>Admin</b></p><p>💳 Төлбөр: <b>Admin</b></p><p>💰 Санхүү: <b>Admin</b></p></div></div>
+</section>
+
+<section id="orders" class="section"><div class="panel"><div class="top"><h2>Захиалга & мэдэгдэл</h2><button class="btn dark" onclick="markSeen()">Бүгдийг уншсан</button></div>
+<div id="orderNotice" class="notice">🔔 Захиалга ирэхэд Admin эндээс шалгаад <b>“Баталгаажуулах”</b> товч дарж гараар баталгаажуулна. QPay/Golomt API холболт шаардлагагүй.</div>
+<table class="table"><thead><tr><th>Код</th><th>Хэрэглэгч</th><th>Кино</th><th>Суудал</th><th>Дүн</th><th>Төлөв</th><th>Үйлдэл</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+
+<section id="movies" class="section"><div class="panel"><div class="top"><h2>Кино & Poster</h2><button class="btn red" onclick="movieModal()">+ Кино нэмэх</button></div>
+<table class="table"><thead><tr><th>Poster</th><th>Нэр</th><th>Төрөл</th><th>Огноо</th><th>Үнэ</th><th>Үйлдэл</th></tr></thead><tbody id="moviesTable"></tbody></table></div></section>
+
+<section id="shows" class="section"><div class="panel"><div class="top"><h2>Сеанс / Үнэ</h2><button class="btn red" onclick="showModal()">+ Сеанс нэмэх</button></div><table class="table"><thead><tr><th>Кино</th><th>Огноо</th><th>Цаг</th><th>Үнэ</th><th>Төлөв</th></tr></thead><tbody id="showsTable"></tbody></table></div></section>
+
+<section id="seats" class="section"><div class="panel"><h2>450 суудлын удирдлага</h2><p class="muted">Суудал дээр дарж блок/сул болгох боломжийг production backend-д холбоно.</p><div id="seatGrid" style="display:grid;grid-template-columns:repeat(15,1fr);gap:5px"></div></div></section>
+
+<section id="finance" class="section"><div class="cards"><div class="panel"><div class="muted">Нийт орлого</div><div class="num" id="fi">0₮</div></div><div class="panel"><div class="muted">Нийт зарлага</div><div class="num" id="fe">0₮</div></div><div class="panel"><div class="muted">Цэвэр ашиг</div><div class="num" id="fp">0₮</div></div></div>
+<div class="grid"><div class="panel"><h3>Орлого</h3><table class="table"><tbody id="incomeTable"></tbody></table></div><div class="panel"><div class="top"><h3>Зарлага</h3><button class="btn red" onclick="expenseModal()">+ Зарлага</button></div><table class="table"><tbody id="expenseTable"></tbody></table></div></div></section>
+
+<section id="content" class="section"><div class="panel"><h2>Нүүр & контент</h2><p class="muted">Нүүрний hero зураг, текст, banner, movie poster зэрэг public контентыг эндээс удирдах production хувилбарын хэсэг.</p><button class="btn red" onclick="contentModal()">Контент засах</button><div id="contentPreview" style="margin-top:15px"></div></div></section>
+
+<section id="ai" class="section"><div class="panel">
+<h2>🤖 Moonlight AI туслах</h2>
+<p class="muted">Захиалга, орлого, зарлага дээр тулгуурлан Admin-д шийдвэрийн зөвлөмж гаргана.</p>
+<textarea id="aiQuestion" class="input" style="min-height:110px" placeholder="Жишээ: Аль кино, аль сеанс дээр анхаарах вэ?"></textarea>
+<button class="btn red" onclick="askAI()">AI ажиллуулах</button>
+<div id="aiAnswer" class="notice" style="margin-top:15px;white-space:pre-wrap">Асуултаа бичээд AI ажиллуулна уу.</div>
+</div></section>
+
+<section id="settings" class="section"><div class="panel"><h2>Бүх тохиргоо</h2><div class="formgrid">
+<div><label>Байгууллага</label><input class="input" value="MOONLIGHT STAGE"></div>
+<div><label>Admin username</label><input class="input" value="levor1105"></div>
+<div><label>Регистр</label><input class="input" value="3662853"></div>
+<div><label>Утас</label><input class="input" value="95999102"></div>
+<div><label>Email</label><input class="input" value="zoruurutsu333@gmail.com"></div>
+<div><label>Domain</label><input class="input" value="moonlightcinema.mn"></div>
+<div><label>Тасалбарын үндсэн үнэ</label><input class="input" value="10000"></div>
+<div><label>Нийт суудал</label><input class="input" value="450"></div></div><button class="btn red" onclick="saveSettingsForm()">Тохиргоо хадгалах</button><hr><div class="notice">Production: QPay/Golomt merchant secret, database, server auth, payment callback, seat locking, email/SMS notification-г frontend-д хадгалахгүй.</div>
+<div class="panel" style="margin-top:14px">
+<h3>💳 Payment Integration Status</h3>
+<p>💳 Төлбөрийн горим: <span class="tag paid">ADMIN MANUAL CONFIRM</span></p>
+<p>🔔 Захиалга: <span class="tag paid">Admin-аар баталгаажуулна</span></p>
+<p>💺 Суудал: <span class="tag paid">Баталгаажсаны дараа SOLD</span></p>
+<p>🎫 E-ticket: <span class="tag pending">Production backend шаардлагатай</span></p>
+<p class="muted">Хэрэглэгч төлбөрийн баримт/мэдээллээ өгсний дараа Admin шалгаж “Баталгаажуулах” товч дарна.</p>
+</div></div></section>
+</main></div>
+<div id="modal" class="modal"><div id="modalbox" class="modalbox"></div></div><div id="toast" class="toast"></div>
+
+<script>
+const KEY='moonlightAdminV2';
+const API_USER='levor1105';
+function adminHeaders(extra={}){return {...extra,'x-admin-token':sessionStorage.getItem('moonlightAdminToken')||''}}
+async function api(path,options={}){options.headers=adminHeaders(options.headers||{});const r=await fetch(path,options);let j={};try{j=await r.json()}catch{};if(!r.ok)throw new Error(j.error||'Server error');return j}
+async function loadServerData(){try{const [movies,shows,finance,settings,content]=await Promise.all([api('/api/movies'),api('/api/shows'),api('/api/finance'),api('/api/settings'),api('/api/content')]);db.movies=movies;db.shows=shows;db.expenses=finance.expenses||[];db.settings=settings;db.content=content;save();render();}catch(e){console.warn(e.message)}}
+async function persistMovies(){try{db.movies=await api('/api/movies',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({movies:db.movies})});save()}catch(e){alert(e.message)}}
+async function persistShows(){try{db.shows=await api('/api/shows',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({shows:db.shows})});save()}catch(e){alert(e.message)}}
+async function saveSettingsForm(){const inputs=document.querySelectorAll('#settings .input');const vals=[...inputs].map(x=>x.value);db.settings={...db.settings,org:vals[0]||db.settings.org,admin:vals[1]||db.settings.admin,reg:vals[2]||db.settings.reg,phone:vals[3]||db.settings.phone,email:vals[4]||db.settings.email,domain:vals[5]||db.settings.domain,price:Number(vals[6])||db.settings.price,seats:Number(vals[7])||db.settings.seats};await persistSettings();toast('Тохиргоо хадгалагдлаа ✓')}
+async function persistSettings(){try{db.settings=await api('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({settings:db.settings})});save()}catch(e){alert(e.message)}}
+async function persistContent(){try{db.content=await api('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:db.content})});save()}catch(e){alert(e.message)}}
+async function syncOrdersFromServer(){
+ try{
+  const r=await fetch('/api/orders',{headers:adminHeaders()});
+  if(!r.ok)return false;
+  const orders=await r.json(); db.orders=orders; save(); render(); return true;
+ }catch(e){return false}
+}
+let lastNotificationId=0;
+async function pollNotifications(){
+ try{
+  const r=await fetch('/api/notifications',{headers:adminHeaders()});
+  if(!r.ok)return;
+  const ns=await r.json();
+  const unread=ns.filter(n=>!n.read);
+  if(unread.length){
+    const newest=unread[0];
+    if(newest.id!==lastNotificationId){
+      lastNotificationId=newest.id;
+      if('Notification' in window && Notification.permission==='granted') new Notification('Moonlight Cinema — шинэ захиалга',{body:newest.message});
+      toast('🔔 '+newest.message);
+    }
+  }
+ }catch(e){}
+ setTimeout(pollNotifications,10000);
+}
+async function markSeen(){
+ try{await fetch('/api/notifications/read',{method:'POST',headers:adminHeaders()})}catch(e){}
+ db.orders.forEach(o=>o.seen=true);save();render();
+ if('Notification' in window && Notification.permission==='default') Notification.requestPermission();
+}
+async function askAI(){
+ const q=document.getElementById('aiQuestion').value.trim()||'Moonlight Cinema-ийн өнөөдрийн байдлыг шинжилж, 5 зөвлөмж өг.';
+ const box=document.getElementById('aiAnswer');box.textContent='🤖 AI ажиллаж байна...';
+ try{
+  const r=await fetch('/api/ai/assistant',{method:'POST',headers:adminHeaders({'Content-Type':'application/json'}),body:JSON.stringify({question:q})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error||'AI error');box.textContent=j.answer+'\n\n[AI source: '+j.source+']';
+ }catch(e){box.textContent='AI ажилласангүй: '+e.message}
+}
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{movies:[
+{name:'Spider-Man: Brand New Day',genre:'Action / Adventure',date:'2026-09-05',price:10000,img:'spiderman-home.jpg'},
+{name:'The Odyssey',genre:'Adventure / Fantasy',date:'2026-09-05',price:10000,img:''},
+{name:'Toy Story 5',genre:'Animation / Family',date:'2026-09-05',price:10000,img:''},
+{name:'The End of Oak Street',genre:'Sci-Fi / Mystery',date:'2026-09-05',price:10000,img:''},
+{name:'The Hunger Games: Sunrise on the Reaping',genre:'Action / Adventure',date:'2026-11-20',price:10000,img:''}],
+shows:[{movie:'Spider-Man: Brand New Day',date:'2026-09-05',time:'19:00',price:10000},{movie:'Spider-Man: Brand New Day',date:'2026-09-05',time:'20:30',price:10000},{movie:'The Odyssey',date:'2026-09-05',time:'21:30',price:10000}],orders:[],expenses:[],content:{hero:'spiderman-home.jpg',headline:'SPIDER-MAN — BRAND NEW DAY',sub:'Moonlight Cinema • Dalanzadgad'}};
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+async function login(){
+ try{
+   const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u.value,password:p.value})});
+   const j=await r.json(); if(!r.ok) throw new Error(j.error||'Нэвтрэх мэдээлэл буруу');
+   sessionStorage.setItem('moonlightAdminUser',u.value);
+   sessionStorage.setItem('moonlightAdminToken',j.token);
+   loginEl.style.display='none';app.style.display='block';render();await loadServerData();await syncOrdersFromServer();pollNotifications();if('Notification' in window && Notification.permission==='default')Notification.requestPermission();
+ }catch(e){alert(e.message)}
+}
+const loginEl=document.getElementById('login'),app=document.getElementById('app');
+function go(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('title').textContent={dashboard:'Dashboard',orders:'Захиалга & мэдэгдэл',movies:'Кино / Poster',shows:'Сеанс / Үнэ',seats:'450 Суудал',finance:'Орлого / Зарлага',content:'Нүүр / Контент',settings:'Бүх тохиргоо',ai:'AI туслах'}[id];if(btn){document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}render()}
+function money(n){return Number(n||0).toLocaleString('mn-MN')+'₮'}
+function render(){const inc=db.orders.filter(o=>o.status==='PAID').reduce((a,o)=>a+o.amount,0),exp=db.expenses.reduce((a,e)=>a+e.amount,0),pend=db.orders.filter(o=>o.status==='PENDING').length,sold=db.orders.filter(o=>o.status==='PAID').reduce((a,o)=>a+o.seats.length,0);income.textContent=money(inc);expense.textContent=money(exp);profit.textContent=money(inc-exp);pending.textContent=pend;soldEl.textContent=sold;fi.textContent=money(inc);fe.textContent=money(exp);fp.textContent=money(inc-exp);finTickets=sold;
+const newCount=db.orders.filter(o=>o.status==='PENDING'&&!o.seen).length;badge.style.display=newCount?'inline-block':'none';badge.textContent=newCount;topBadge.textContent=newCount?'('+newCount+' шинэ)':'';
+orders.innerHTML=db.orders.slice().reverse().map((o,i)=>`<tr><td><b>${o.code}</b></td><td>${o.name}<br><span class="muted">${o.phone||''}</span></td><td>${o.movie}</td><td>${o.seats.join(', ')}</td><td>${money(o.amount)}</td><td><span class="tag ${o.status==='PAID'?'paid':o.status==='CANCELLED'?'cancel':'pending'}">${o.status}</span></td><td>${o.status==='PENDING'?`<button class="btn primary" onclick="checkPayment('${o.code}')">✅ Баталгаажуулах</button> <button class="btn dark" onclick="cancelOrder('${o.code}')">Цуцлах</button>`:o.status==='PAYMENT_CHECKING'?`<span class="tag pending">Шалгаж байна...</span>`:'—'}</td></tr>`).join('')||'<tr><td colspan=7 class="muted">Захиалга алга</td></tr>';
+recent.innerHTML=db.orders.slice(-5).reverse().map(o=>`<tr><td>${o.code}</td><td>${o.name}</td><td>${money(o.amount)}</td><td>${o.status}</td></tr>`).join('')||'<tr><td class="muted">Захиалга алга</td></tr>';
+moviesTable.innerHTML=db.movies.map((m,i)=>`<tr><td>${m.img?`<img class="poster" src="${m.img}">`:'—'}</td><td><b>${m.name}</b></td><td>${m.genre}</td><td>${m.date}</td><td>${money(m.price)}</td><td><button class="btn dark" onclick="editMovie(${i})">Засах</button> <button class="btn" onclick="delMovie(${i})">Устгах</button></td></tr>`).join('');
+showsTable.innerHTML=db.shows.map(s=>`<tr><td>${s.movie}</td><td>${s.date}</td><td>${s.time}</td><td>${money(s.price)}</td><td><span class="tag paid">ACTIVE</span></td></tr>`).join('');
+incomeTable.innerHTML=db.orders.filter(o=>o.status==='PAID').map(o=>`<tr><td>${o.code}</td><td>${o.movie}</td><td>${money(o.amount)}</td></tr>`).join('')||'<tr><td class="muted">Орлого алга</td></tr>';
+expenseTable.innerHTML=db.expenses.map((e,i)=>`<tr><td>${e.date}</td><td>${e.category}</td><td>-${money(e.amount)}</td><td><button class="btn" onclick="deleteExpense('${e.id}')">×</button></td></tr>`).join('')||'<tr><td class="muted">Зарлага алга</td></tr>';
+contentPreview.innerHTML=`<div class="panel"><b>${db.content.headline}</b><p class="muted">${db.content.sub}</p><p>Hero: ${db.content.hero}</p></div>`;renderSeats()}
+const soldEl=document.getElementById('sold');let finTickets=0;
+function renderSeats(){let sold=new Set(db.orders.filter(o=>o.status==='PAID').flatMap(o=>o.seats));seatGrid.innerHTML='';for(let r=0;r<30;r++)for(let n=1;n<=15;n++){let id=String.fromCharCode(65+r)+String(n).padStart(2,'0'),b=document.createElement('button');b.textContent=id;b.style.cssText='border:0;border-radius:5px;padding:7px 1px;font-size:9px;background:'+(sold.has(id)?'#e31d2f':'#198b5c')+';color:#fff';seatGrid.appendChild(b)}}
+async function checkPayment(code){
+ let o=db.orders.find(x=>x.code===code); if(!o)return;
+ if(!confirm('Энэ захиалгын төлбөрийг Admin-аар баталгаажуулах уу?'))return;
+ try{
+   const r=await fetch('/api/orders/'+encodeURIComponent(code)+'/confirm',{method:'POST',
+    headers:adminHeaders()});
+   const x=await r.json(); if(!r.ok)throw new Error(x.error||'Баталгаажуулж чадсангүй');
+   db.orders=db.orders.map(q=>q.code===code?x:q);save();toast('Төлбөр баталгаажлаа ✓');render();
+ }catch(e){alert(e.message)}
+}
+
+async function cancelOrder(code){
+ if(!confirm('Захиалгыг цуцлах уу?'))return;
+ try{
+  const r=await fetch('/api/orders/'+encodeURIComponent(code)+'/cancel',{method:'POST',
+   headers:adminHeaders()});
+  const x=await r.json();if(!r.ok)throw new Error(x.error||'Цуцалж чадсангүй');
+  db.orders=db.orders.map(q=>q.code===code?x:q);save();render();
+ }catch(e){alert(e.message)}
+}
+
+function closeModal(){modal.style.display='none'}
+function movieModal(edit=-1){let m=edit>=0?db.movies[edit]:{name:'',genre:'',date:'',price:10000,img:''};modalbox.innerHTML=`<h2>${edit>=0?'Кино засах':'Кино нэмэх'}</h2><input class="input" id="mn" placeholder="Киноны нэр" value="${m.name}"><input class="input" id="mg" placeholder="Төрөл" value="${m.genre}"><input class="input" id="md" type="date" value="${m.date}"><input class="input" id="mp" type="number" value="${m.price}"><div class="upload"><p>Poster зураг</p><input id="mi" type="file" accept="image/*" onchange="previewFile(this)"><div id="pv"></div></div><button class="btn red" onclick="saveMovie(${edit})">Хадгалах</button> <button class="btn dark" onclick="closeModal()">Болих</button>`;modal.style.display='grid'}
+function previewFile(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=e=>pv.innerHTML=`<img class="poster" src="${e.target.result}">`;r.readAsDataURL(f)}
+function saveMovie(i){let old=i>=0?db.movies[i]:null, img=old?.img||'';let f=mi.files[0];if(f){let r=new FileReader();r.onload=e=>{finishMovie(i,img,e.target.result)};r.readAsDataURL(f)}else finishMovie(i,img)}
+function finishMovie(i,img,newImg){let m={name:mn.value,genre:mg.value,date:md.value,price:+mp.value||10000,img:newImg||img};if(i>=0)db.movies[i]=m;else db.movies.push(m);save();closeModal();render();persistMovies()}
+function editMovie(i){movieModal(i)}function delMovie(i){if(confirm('Кино устгах уу?')){db.movies.splice(i,1);save();render();persistMovies()}}
+function showModal(){modalbox.innerHTML=`<h2>Сеанс нэмэх</h2><select class="input" id="sm">${db.movies.map(m=>`<option>${m.name}</option>`).join('')}</select><input class="input" id="sd" type="date" value="2026-09-05"><input class="input" id="st" type="time"><input class="input" id="sp" type="number" value="10000"><button class="btn red" onclick="db.shows.push({id:'show-'+Date.now(),movie:sm.value,date:sd.value,time:st.value,price:+sp.value||10000});save();closeModal();render();persistShows()">Нэмэх</button></div>`;modal.style.display='grid'}
+function expenseModal(){modalbox.innerHTML=`<h2>Зарлага нэмэх</h2><input class="input" id="ed" type="date"><input class="input" id="ec" placeholder="Ангилал"><input class="input" id="ea" type="number" placeholder="Дүн"><input class="input" id="en" placeholder="Тайлбар"><button class="btn red" onclick="addExpenseServer()">Нэмэх</button>`;modal.style.display='grid'}
+
+async function addExpenseServer(){try{const e=await api('/api/expenses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:ed.value,category:ec.value,amount:+ea.value||0,note:en.value})});db.expenses.push(e);save();closeModal();render()}catch(e){alert(e.message)}}
+function contentModal(){modalbox.innerHTML=`<h2>Нүүрний контент засах</h2><label>Headline</label><input class="input" id="ch" value="${db.content.headline}"><label>Sub text</label><input class="input" id="cs" value="${db.content.sub}"><label>Hero зураг</label><input class="input" id="cf" type="file" accept="image/*"><button class="btn red" onclick="saveContent()">Хадгалах</button>`;modal.style.display='grid'}
+function saveContent(){let old=db.content.hero,f=cf.files[0];if(f){let r=new FileReader();r.onload=e=>finishContent(e.target.result);r.readAsDataURL(f)}else finishContent(old)}function finishContent(img){db.content={hero:img,headline:ch.value,sub:cs.value};save();closeModal();render();persistContent()}
+async function deleteExpense(id){try{await api('/api/expenses/'+encodeURIComponent(id),{method:'DELETE'});db.expenses=db.expenses.filter(x=>x.id!==id);save();render()}catch(e){alert(e.message)}}
+function toast(t){toastEl.textContent=t;toastEl.style.display='block';setTimeout(()=>toastEl.style.display='none',2500)}const toastEl=document.getElementById('toast');
+render();
+</script></body></html>
