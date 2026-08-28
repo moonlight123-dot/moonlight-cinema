@@ -1,0 +1,20 @@
+MOONLIGHT CINEMA — ADMIN-ONLY PAYMENT CONFIRMATION
+
+Customer:
+1. Select movie/show/seats.
+2. Enter name + phone.
+3. Submit order.
+4. Order becomes PENDING.
+5. Customer pays using the displayed QR/account.
+
+Admin:
+1. Login to /admin.html.
+2. New order appears automatically.
+3. Admin checks payment in bank/app.
+4. Admin clicks "Баталгаажуулах".
+5. Server changes order to PAID.
+6. Seats become sold.
+7. Confirmation SMS is attempted to customer if SMS provider is configured.
+
+No customer can mark their own order PAID.
+No frontend/localStorage fallback can confirm a real order.
